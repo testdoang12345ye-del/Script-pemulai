@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+    background-size: 1400% 1400%;
+    animation: rgbBG 10s infinite;
+    color: white;
+    text-align: center;
+}
+
+@keyframes rgbBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+.container {
+    margin-top: 100px;
+}
+
+.box {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 15px;
+    display: inline-block;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    margin: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(90deg, cyan, magenta);
+    color: black;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px white;
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px white;}
+    to {text-shadow: 0 0 25px cyan;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="container">
+    <div class="box">
+        <h1>LOGIN</h1>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+        <button onclick="guest()">Masuk sebagai Guest</button>
+
+        <p id="msg"></p>
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="container hidden">
+    <div class="box">
+        <h1>Scripting untuk Pemula 🚀</h1>
+
+        <p>Belajar dasar coding langsung di sini 👇</p>
+
+        <h2>🟢 JavaScript (Web)</h2>
+        <pre>
+console.log("Halo Dunia");
+alert("Halo!");
+let a = 1 + 1;
+console.log(a);
+        </pre>
+
+        <h2>🐍 Python</h2>
+        <pre>
+print("Halo Dunia")
+a = 1 + 1
+print(a)
+        </pre>
+
+        <h2>🌐 HTML</h2>
+        <pre>
+&lt;h1&gt;Halo Dunia&lt;/h1&gt;
+&lt;p&gt;Ini paragraf&lt;/p&gt;
+        </pre>
+
+        <h2>🎨 CSS</h2>
+        <pre>
+body {
+  background: black;
+  color: white;
+}
+        </pre>
+
+        <h2>📏 Contoh Script Math</h2>
+        <input type="number" id="a"> 
+        <input type="number" id="b">
+        <button onclick="tambah()">Tambah</button>
+
+        <p id="hasil"></p>
+
+        <button onclick="logout()">Klik Ini Untuk Logout</button>
+    </div>
+</div>
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === "admin" && pass === "123") {
+        masuk();
+    } else {
+        document.getElementById("msg").innerHTML = "Username : admin / Password : 123 !";
+    }
+}
+
+function guest() {
+    masuk();
+}
+
+function masuk() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("homePage").classList.remove("hidden");
+}
+
+function logout() {
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+}
+function tambah() {
+    let a = document.getElementById("a").value;
+    let b = document.getElementById("b").value;
+
+    let hasil = Number(a) + Number(b);
+    document.getElementById("hasil").innerHTML = "Hasil: " + hasil;
+}
+</script>
+<style>
+.dc-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+    background-size: 1200% 1200%;
+    animation: rgb 6s infinite;
+
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+.dc-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px white;
+}
+
+@keyframes rgb {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+</style>
+
+<a href="https://discord.com" target="_blank">
+    <button class="dc-btn">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg" width="22">
+        Join Discord Kami!
+    </button>
+</a>
+<style>
+.yt-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: linear-gradient(270deg, red, orange, yellow, green, blue);
+    background-size: 1000% 1000%;
+    animation: rgb 6s infinite;
+
+    box-shadow: 0 0 15px rgba(255,0,0,0.7);
+}
+
+.yt-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px white;
+}
+
+@keyframes rgb {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+</style>
+
+<a href="https://www.youtube.com/@YouTube-AnnouncemenS" target="_blank">
+    <button class="yt-btn">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" width="20">
+         Berlangganan Di YouTube!
+    </button>
+</a>
+<style>
+.google-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: linear-gradient(270deg, red, yellow, green, blue);
+    background-size: 1000% 1000%;
+    animation: rgb 6s infinite;
+
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+.google-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px white;
+}
+
+@keyframes rgb {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+</style>
+<a href="https://acode.app/" target="_blank">
+    <button class="google-btn">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" width="20">
+        Download Acode
+    </button>
+</a>
+
+
+
+
+
+
+
+</body>
+
+  
+  
+</html>
